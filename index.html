@@ -120,7 +120,11 @@ section.tight{min-height:auto;padding:56px 24px}
 .ent{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(92vw,520px)}
 .ent .row{text-align:center}
 .ent .row.full{grid-column:1/-1}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(92vw,520px)}
+.gallery{display:flex;align-items:flex-start;gap:12px;width:min(92vw,520px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 16px;scrollbar-width:thin;scrollbar-color:var(--rose) transparent}
+.gallery .shot{flex:0 0 46%;scroll-snap-align:start}
+.lightbox .nav{top:50%;translate:0 -50%;width:46px;height:46px;font-size:1.8rem;line-height:1}
+.lightbox .prev{left:12px;right:auto}
+.lightbox .next{right:12px}
 .gallery div{aspect-ratio:3/4;border-radius:999px 999px 14px 14px;border:1px solid rgba(227,194,182,.5);background:linear-gradient(160deg,rgba(163,139,168,.35),rgba(217,160,164,.25));display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.8rem;color:var(--blush);gap:6px}
 .gallery svg{width:34px;height:34px;color:var(--rose)}
 .form{display:grid;gap:12px;width:min(92vw,520px);text-align:left}
@@ -329,11 +333,15 @@ section.tight{min-height:auto;padding:56px 24px}
 
   <section id="gallery" class="tight">
     <h2 class="reveal">Our princess</h2>
-    <p class="sub reveal">Tap a photo to see it bigger.</p>
+    <p class="sub reveal">Swipe through her photos. Tap one to see it bigger.</p>
     <div class="gallery reveal">
       <button class="shot" type="button" data-full="images/pauline-1-full.jpg" aria-label="Open photo 1"><img src="images/pauline-1.jpg" width="600" height="800" loading="lazy" alt="Pauline smiling in a green gown in a flower garden"></button>
       <button class="shot" type="button" data-full="images/pauline-2-full.jpg" aria-label="Open photo 2"><img src="images/pauline-2.jpg" width="600" height="800" loading="lazy" alt="Pauline laughing in a red gown in the garden"></button>
       <button class="shot" type="button" data-full="images/pauline-3-full.jpg" aria-label="Open photo 3"><img src="images/pauline-3.jpg" width="600" height="800" loading="lazy" alt="Pauline in a green gown resting her chin on her hand"></button>
+      <button class="shot" type="button" data-full="images/pauline-4-full.jpg" aria-label="Open photo 4"><img src="images/pauline-4.jpg" width="600" height="800" loading="lazy" alt="Pauline smiling softly in a red gown, seated in the garden"></button>
+      <button class="shot" type="button" data-full="images/pauline-5-full.jpg" aria-label="Open photo 5"><img src="images/pauline-5.jpg" width="600" height="800" loading="lazy" alt="Close portrait of Pauline in a red gown with red feather earrings"></button>
+      <button class="shot" type="button" data-full="images/pauline-6-full.jpg" aria-label="Open photo 6"><img src="images/pauline-6.jpg" width="600" height="800" loading="lazy" alt="Pauline in a green gown with her hands on her cheeks"></button>
+      <button class="shot" type="button" data-full="images/pauline-7-full.jpg" aria-label="Open photo 7"><img src="images/pauline-7.jpg" width="600" height="800" loading="lazy" alt="Pauline in a green gown looking over her shoulder"></button>
     </div>
   </section>
 
@@ -407,18 +415,28 @@ document.querySelectorAll('[data-list]').forEach(ol=>{
   a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent("Pauline Guinanoy's Debut")+'&dates=20261219T060000Z/20261219T110000Z&location='+encodeURIComponent(CONFIG.venue)+'&details='+encodeURIComponent("A fairytale evening celebrating Pauline's 18th birthday.");
 })();
 
-/* ===== Photo lightbox ===== */
+/* ===== Photo lightbox (with next / previous) ===== */
 (function(){
-  const shots=document.querySelectorAll('.shot');
+  const shots=Array.from(document.querySelectorAll('.shot'));
   if(!shots.length)return;
   const box=document.createElement('div');box.className='lightbox';
   const img=document.createElement('img');img.alt='';
-  const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Close');x.textContent='\u00d7';
-  box.append(img,x);document.body.appendChild(box);
+  const mk=(cls,label,txt)=>{const x=document.createElement('button');x.type='button';x.className=cls;x.setAttribute('aria-label',label);x.textContent=txt;return x;};
+  const x=mk('','Close','\u00d7'),prev=mk('nav prev','Previous photo','\u2039'),next=mk('nav next','Next photo','\u203a');
+  box.append(img,x,prev,next);document.body.appendChild(box);
+  let i=0;
+  function show(n){i=(n+shots.length)%shots.length;img.src=shots[i].dataset.full;img.alt=shots[i].querySelector('img').alt;}
   const close=()=>box.classList.remove('on');
-  shots.forEach(b=>b.addEventListener('click',()=>{img.src=b.dataset.full;img.alt=b.querySelector('img').alt;box.classList.add('on');}));
+  shots.forEach((b,n)=>b.addEventListener('click',()=>{show(n);box.classList.add('on');}));
+  prev.addEventListener('click',e=>{e.stopPropagation();show(i-1);});
+  next.addEventListener('click',e=>{e.stopPropagation();show(i+1);});
   box.addEventListener('click',close);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  document.addEventListener('keydown',e=>{
+    if(!box.classList.contains('on'))return;
+    if(e.key==='Escape')close();
+    if(e.key==='ArrowRight')show(i+1);
+    if(e.key==='ArrowLeft')show(i-1);
+  });
 })();
 
 /* ===== RSVP: opens an email to the family, ready to send ===== */
