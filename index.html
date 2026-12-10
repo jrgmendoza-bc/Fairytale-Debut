@@ -150,6 +150,20 @@ section.tight{min-height:auto;padding:56px 24px}
 .music b{font-size:1.1rem;color:var(--gold);font-weight:400}
 .music:not(.on){animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 28px rgba(246,223,174,.75)}}
+.portrait{width:150px;height:150px;margin:-6px auto 18px;border-radius:50%;padding:5px;background:linear-gradient(135deg,var(--blush),var(--rose),var(--mauve),var(--gold));box-shadow:0 0 34px rgba(246,223,174,.45)}
+.portrait img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid #2f3d2f}
+.where{margin-top:10px;font-style:italic;color:var(--blush)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips em{font-style:normal;font-family:'Cinzel',serif;font-size:.66rem;letter-spacing:.12em;padding:5px 10px;border-radius:999px;border:1px solid rgba(217,160,164,.6);background:rgba(217,160,164,.14)}
+.acc ol.soon{columns:1;list-style:none;padding-left:0;font-style:italic;color:var(--blush)}
+.gallery .shot{padding:0;border:1px solid rgba(227,194,182,.55);border-radius:999px 999px 14px 14px;overflow:hidden;aspect-ratio:3/4;background:rgba(163,139,168,.3);cursor:zoom-in;box-shadow:0 0 22px rgba(217,160,164,.2)}
+.gallery .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.gallery .shot:hover img{transform:scale(1.06)}
+.lightbox{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(20,30,22,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s;padding:16px}
+.lightbox.on{opacity:1;pointer-events:auto}
+.lightbox img{max-width:100%;max-height:100%;border-radius:18px;border:1px solid rgba(227,194,182,.6);box-shadow:0 0 50px rgba(217,160,164,.35);transform:scale(.94);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.lightbox.on img{transform:none}
+.lightbox button{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid var(--rose);background:rgba(40,54,42,.8);color:var(--cream);font-size:1.4rem;cursor:pointer}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity 1.2s ease,transform 1.2s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
@@ -220,6 +234,7 @@ section.tight{min-height:auto;padding:56px 24px}
 <main>
   <section id="hero">
     <div class="card reveal">
+      <div class="portrait"><img src="images/portrait.jpg" width="420" height="420" alt="Pauline Guinanoy in a green gown among flowers"></div>
       <div class="eyebrow">Fairytale Florals</div>
       <p class="once">Once upon a time, a princess turned</p>
       <div class="eighteen">18</div>
@@ -228,6 +243,7 @@ section.tight{min-height:auto;padding:56px 24px}
       <p class="debut">You are enchantingly invited to her debut</p>
       <div class="divider"><i></i>✦<i></i></div>
       <div class="date">DECEMBER 19, 2026</div>
+      <p class="where">2:00 PM &middot; Aritao, Nueva Vizcaya</p>
     </div>
     <div class="scroll">Scroll ↓</div>
   </section>
@@ -248,31 +264,36 @@ section.tight{min-height:auto;padding:56px 24px}
     <h2 class="reveal">Save the date</h2>
     <div class="details reveal">
       <div class="row"><small>Date</small><p>Saturday, December 19, 2026</p></div>
-      <div class="row"><small>Time</small><p><span class="ph">5:00 PM</span> onwards</p></div>
-      <div class="row"><small>Venue</small><p><span class="ph">Venue Name</span><br><span class="ph">Street, Baguio City</span></p></div>
+      <div class="row"><small>Time</small><p>2:00 PM</p></div>
+      <div class="row"><small>Venue</small><p>Purok 5, Bone South<br>Aritao, Nueva Vizcaya</p></div>
     </div>
     <div class="btns reveal">
       <a class="btn" id="calBtn" href="#" target="_blank" rel="noopener">Add to calendar</a>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Baguio+City" target="_blank" rel="noopener">View map</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Purok+5+Bone+South+Aritao+Nueva+Vizcaya" target="_blank" rel="noopener">View map</a>
     </div>
     <div id="detailRows" hidden></div>
   </section>
 
   <section id="program" class="tight">
     <h2 class="reveal">The enchanted evening</h2>
-    <p class="sub reveal">Sample program: times to be confirmed.</p>
+    <p class="sub reveal">The celebration begins at 2:00 PM.</p>
     <ul class="timeline wrap reveal">
-      <li><b class="ph">4:30 PM</b><span>Guests arrive &amp; welcome</span></li>
-      <li><b class="ph">5:00 PM</b><span>Grand entrance of the celebrant</span></li>
-      <li><b class="ph">5:30 PM</b><span>Dinner &amp; toast</span></li>
-      <li><b class="ph">6:30 PM</b><span>Cotillion &amp; 18 Roses</span></li>
-      <li><b class="ph">7:30 PM</b><span>18 Candles &amp; 18 Treasures</span></li>
-      <li><b class="ph">8:30 PM</b><span>Cake cutting &amp; party</span></li>
+      <li><span>Welcoming of guests</span></li>
+      <li><span>Call to order</span></li>
+      <li><span>Parents' entrance</span></li>
+      <li><span>Opening prayer &amp; grace before meals</span></li>
+      <li><span>Opening remarks by the parents</span></li>
+      <li><span>Grand entrance of the debutante</span></li>
+      <li><span>Traditional 18's</span>
+        <div class="chips"><em>18 Candles</em><em>18 Sweets</em><em>18 Treasures</em><em>18 Perfumes</em><em>18 Toasts</em><em>18 Bills</em><em>18 Gifts</em><em>18 Roses</em></div></li>
+      <li><span>Cake cutting &amp; candle blowing</span></li>
+      <li><span>Parents' toast &amp; debutante's speech</span></li>
+      <li><span>Open dance floor</span></li>
     </ul>
   </section>
 
   <section id="dress" class="tight">
-    <h2 class="reveal">Dress code</h2>
+    <h2 class="reveal">Our colors</h2>
     <div class="swatches reveal">
       <div class="sw"><i style="background:#8e9fbf"></i>Periwinkle</div>
       <div class="sw"><i style="background:#a38ba8"></i>Mauve</div>
@@ -280,43 +301,45 @@ section.tight{min-height:auto;padding:56px 24px}
       <div class="sw"><i style="background:#e3c2b6"></i>Blush</div>
       <div class="sw"><i style="background:#a5a58a"></i>Sage</div>
     </div>
-    <p class="note reveal" style="margin-top:0"><span class="ph">Garden formal.</span> Come in soft pastels and florals. Please avoid white, which is reserved for the celebrant.</p>
+    <p class="note reveal" style="margin-top:0">Soft pastels and florals suit our fairytale garden best.</p>
   </section>
 
   <section id="eighteens" class="tight">
     <h2 class="reveal">Her royal court</h2>
     <p class="sub reveal">Tap to open each circle of honor.</p>
     <div class="acc reveal">
-      <details><summary><span>18 Roses<small>Her special dance partners</small></span></summary><ol data-list="roses"></ol></details>
-      <details><summary><span>18 Candles<small>Words of love and wisdom</small></span></summary><ol data-list="candles"></ol></details>
+      <details><summary><span>18 Candles<small>Light and heartfelt words</small></span></summary><ol data-list="candles"></ol></details>
+      <details><summary><span>18 Sweets<small>Sweet words for her</small></span></summary><ol data-list="sweets"></ol></details>
       <details><summary><span>18 Treasures<small>Gifts of meaning</small></span></summary><ol data-list="treasures"></ol></details>
-      <details><summary><span>18 Blue Bills<small>Wishes for a bright future</small></span></summary><ol data-list="bills"></ol></details>
+      <details><summary><span>18 Perfumes<small>Scents to remember</small></span></summary><ol data-list="perfumes"></ol></details>
+      <details><summary><span>18 Toasts<small>Wishes raised in her honor</small></span></summary><ol data-list="toasts"></ol></details>
+      <details><summary><span>18 Bills<small>Wishes for a bright future</small></span></summary><ol data-list="bills"></ol></details>
+      <details><summary><span>18 Gifts<small>Tokens of love</small></span></summary><ol data-list="gifts"></ol></details>
+      <details><summary><span>18 Roses<small>Her special dance partners</small></span></summary><ol data-list="roses"></ol></details>
     </div>
   </section>
 
   <section id="entourage" class="tight">
-    <h2 class="reveal">With love, her family</h2>
+    <h2 class="reveal">With love, her parents</h2>
     <div class="ent reveal">
-      <div class="row"><small>Her mother</small><p class="ph">Mother's Name</p></div>
-      <div class="row"><small>Her father</small><p class="ph">Father's Name</p></div>
-      <div class="row"><small>Ninang</small><p class="ph">Name Here</p></div>
-      <div class="row"><small>Ninong</small><p class="ph">Name Here</p></div>
-      <div class="row full"><small>Principal sponsors</small><p class="ph">Names to be added</p></div>
+      <div class="row"><small>Her mother</small><p>Julie Ann Guinanoy</p></div>
+      <div class="row"><small>Her father</small><p>Narciso Guinanoy</p></div>
     </div>
   </section>
 
   <section id="gallery" class="tight">
-    <h2 class="reveal">Her story so far</h2>
+    <h2 class="reveal">Our princess</h2>
+    <p class="sub reveal">Tap a photo to see it bigger.</p>
     <div class="gallery reveal">
-      <div><svg><use href="#bloom"/></svg>Photo 1</div>
-      <div><svg><use href="#bloom"/></svg>Photo 2</div>
-      <div><svg><use href="#bloom"/></svg>Photo 3</div>
+      <button class="shot" type="button" data-full="images/pauline-1-full.jpg" aria-label="Open photo 1"><img src="images/pauline-1.jpg" width="600" height="800" loading="lazy" alt="Pauline smiling in a green gown in a flower garden"></button>
+      <button class="shot" type="button" data-full="images/pauline-2-full.jpg" aria-label="Open photo 2"><img src="images/pauline-2.jpg" width="600" height="800" loading="lazy" alt="Pauline laughing in a red gown in the garden"></button>
+      <button class="shot" type="button" data-full="images/pauline-3-full.jpg" aria-label="Open photo 3"><img src="images/pauline-3.jpg" width="600" height="800" loading="lazy" alt="Pauline in a green gown resting her chin on her hand"></button>
     </div>
   </section>
 
   <section id="rsvp" class="tight">
     <h2 class="reveal">Kindly reply</h2>
-    <p class="sub reveal">Please let us know by <span class="ph">December 5, 2026</span>.</p>
+    <p class="sub reveal">Kindly let us know if you can join us.</p>
     <form class="form reveal" id="rsvpForm" autocomplete="off">
       <div><label for="rn">Your name</label><input id="rn" type="text" placeholder="Full name"></div>
       <div><label for="rg">Will you come?</label>
@@ -332,7 +355,7 @@ section.tight{min-height:auto;padding:56px 24px}
 
   <section id="gift" class="tight">
     <h2 class="reveal">A little note</h2>
-    <p class="note reveal" style="margin-top:0">Your presence is the greatest gift we could wish for. Should you wish to give something more, a contribution toward her dreams, <span class="ph">GCash / bank details</span>, would be warmly appreciated.</p>
+    <p class="note reveal" style="margin-top:0">Your presence is the greatest gift we could wish for. Thank you for being part of this magical day.</p>
   </section>
 </main>
 
@@ -344,10 +367,10 @@ section.tight{min-height:auto;padding:56px 24px}
 <script>
 /* ===== Edit these ===== */
 const CONFIG = {
-  target: '2026-12-19T00:00:00+08:00',   // Philippine time
+  target: '2026-12-19T14:00:00+08:00',   // 2:00 PM Philippine time
   dateText: 'Saturday, December 19, 2026',
-  time: '',    // e.g. '5:00 PM'
-  venue: ''    // e.g. 'Venue name, Baguio City'
+  time: '2:00 PM',
+  venue: 'Purok 5, Bone South, Aritao, Nueva Vizcaya'
 };
 
 /* ===== Details ===== */
@@ -365,16 +388,37 @@ const CONFIG = {
   });
 })();
 
-/* ===== The 18s (placeholder names) ===== */
+/* ===== The 18s: add names here, e.g. roses:['Name 1','Name 2', ...] ===== */
+const COURT={candles:[],sweets:[],treasures:[],perfumes:[],toasts:[],bills:[],gifts:[],roses:[]};
 document.querySelectorAll('[data-list]').forEach(ol=>{
-  for(let i=0;i<18;i++){const li=document.createElement('li');li.textContent='Name Here';ol.appendChild(li);}
+  const names=COURT[ol.dataset.list]||[];
+  if(!names.length){
+    ol.className='soon';
+    const li=document.createElement('li');li.textContent='Names to be announced soon.';ol.appendChild(li);
+    return;
+  }
+  names.forEach(n=>{const li=document.createElement('li');li.textContent=n;ol.appendChild(li);});
 });
 
 /* ===== Calendar link ===== */
 (function(){
   const a=document.getElementById('calBtn');
   if(!a)return;
-  a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent("Pauline Guinanoy's Debut")+'&dates=20261219/20261220&details='+encodeURIComponent('A fairytale evening celebrating Pauline\'s 18th birthday.');
+  a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent("Pauline Guinanoy's Debut")+'&dates=20261219T060000Z/20261219T110000Z&location='+encodeURIComponent(CONFIG.venue)+'&details='+encodeURIComponent("A fairytale evening celebrating Pauline's 18th birthday.");
+})();
+
+/* ===== Photo lightbox ===== */
+(function(){
+  const shots=document.querySelectorAll('.shot');
+  if(!shots.length)return;
+  const box=document.createElement('div');box.className='lightbox';
+  const img=document.createElement('img');img.alt='';
+  const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Close');x.textContent='\u00d7';
+  box.append(img,x);document.body.appendChild(box);
+  const close=()=>box.classList.remove('on');
+  shots.forEach(b=>b.addEventListener('click',()=>{img.src=b.dataset.full;img.alt=b.querySelector('img').alt;box.classList.add('on');}));
+  box.addEventListener('click',close);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 })();
 
 /* ===== RSVP: opens an email to the family, ready to send ===== */
