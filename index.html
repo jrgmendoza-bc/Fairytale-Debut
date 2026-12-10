@@ -389,7 +389,7 @@ const CONFIG = {
 })();
 
 /* ===== The 18s: add names here, e.g. roses:['Name 1','Name 2', ...] ===== */
-const COURT={candles:[],sweets:[],treasures:[],perfumes:[],toasts:[],bills:[],gifts:[],roses:[]};
+const COURT={candles:["Jimmy Guinanoy","Mary Maraña","Catherine Abien","Emma Angelique Bustamante","Princess Orlanda","Zyra Merl Ramirez","Cecilia Alafriz","Rosenda Guinanoy","Beverly Paz Nidoy","Bhessie Marie Lauresta","Sheryl Jimenez","Feliza Cablinan","Faustina Alvarez","Agnes Marcelo","Perla Dela Torre","Norma Bacudo","Gloria Abarquez","Julie Ann Guinanoy"],sweets:[],treasures:[],perfumes:[],toasts:[],bills:[],gifts:[],roses:[]};
 document.querySelectorAll('[data-list]').forEach(ol=>{
   const names=COURT[ol.dataset.list]||[];
   if(!names.length){
